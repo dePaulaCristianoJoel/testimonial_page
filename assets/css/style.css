@@ -1,0 +1,154 @@
+*{
+   box-sizing: border-box;
+   margin: 0;
+   padding: 0;
+}
+/* Geral */
+:root {
+   /* Tipografias */
+   --heading-h1: 3.6rem;
+   --body: 2rem;
+   --heading-h3: 1.6rem;
+   --list-item: 1.4rem;
+
+   /* Cores */
+   --backcround-1: #FAFAF9;
+   --background-2: #FFFFFF;
+   --background-list-items: #4CA154;
+   --color-headings: #18181B;
+   --color-text: #52525A;
+   --color-gradient-1: #F5C044;
+   --color-gradient-2: #D4D4D8;
+}
+html {
+   font-size: 62.5%;
+}
+body {
+   display: flex;
+   align-items: center;
+   height: 100vh;
+   background-color: var(--backcround-1);
+   font-family:  "Sora", sans-serif;
+}
+ul {
+   list-style: none;
+}
+
+h1, h3 {
+   color: var(--color-headings);
+}
+h1 {
+   font-size: var(--heading-h1);
+   margin: 1.5rem 0;
+}
+h3 {
+   font-size: var(--heading-h3);
+}
+p, li {
+   color: var(--color-text);
+}
+p {
+   font-size: var(--body);
+}
+li {
+   font-size: var(--list-item);
+}
+.container {
+   display: flex;
+   gap: 4rem;
+   align-content: center;
+   width: min(1280px, 95%);
+   height: auto;
+   margin-inline: auto;
+   padding: 7rem;
+}
+.icone-info {
+   background-color: #F5C044;
+   border-radius: 50%;
+   padding: 1rem;
+}
+.info {
+   width: 75ch;
+}
+.info p {
+   line-height: 1.6;
+   margin-bottom: 3.5rem;
+}
+.info li {
+   position: relative;
+   margin-left: 30px;
+   margin-bottom: 1.8rem;
+}
+.info li::before {
+   content: "";
+   display: block;
+   background-image: url(../img/Done_ring_round_fill.svg);
+   background-size: cover;
+   background-position: center;
+   width: 25px;
+   height: 25px;
+   position: absolute;
+   left: -32px;
+}
+
+.reviews {
+   flex: 1;
+   display: flex;
+   flex-direction: column;
+   gap: 4rem;
+   justify-content: center;
+}
+.review-google {
+   align-self: flex-end;
+}
+.review-google,
+.review-meta {
+   background-color: var(--background-2);
+   box-shadow: 0px 30px 100px 0px rgba(17, 23, 41, 0.05);
+   border-radius: 1.5rem;
+   width: 350px;
+   padding: 3rem;
+}
+.review-google p,
+.review-meta p {
+   font-size: 1.6rem;
+   line-height: 1.6;
+}
+.review-google h3,
+.review-meta h3 {
+   margin: 1.5rem 0 1rem 0;
+}
+.reviews ul {
+   display: flex;
+   align-items: center; 
+}
+.reviews ul li:nth-child(1) {   
+   margin-right: 1.5rem;
+}
+
+@media screen and (max-width: 1024px) {
+   .container {
+      flex-direction: column;
+      padding: 3rem;
+   }
+   .info {
+      width: 100%;
+   }   
+   .reviews {
+      width: 80%;
+      align-self: center;
+      align-content: space-around;
+   }
+}
+@media screen and (max-width: 640px) {
+   .reviews {
+      width: 100%;
+   }
+   .review-google,
+   .review-meta {
+      width: 100%;
+   }
+   .container {
+      padding: 1rem;
+   }
+}
